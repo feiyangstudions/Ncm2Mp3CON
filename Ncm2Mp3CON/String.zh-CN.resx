@@ -124,16 +124,19 @@
     <value>错误: {MESSAGE}</value>
   </data>
   <data name="ConvertSucceed" xml:space="preserve">
-    <value>成功将 "{I}" 转换为 "{O}"</value>
+    <value>成功将 "{I}" 转换为 "{O}".</value>
   </data>
   <data name="InvalidArg" xml:space="preserve">
-    <value>错误: 参数数量不正确</value>
+    <value>错误: 参数数量不正确.</value>
   </data>
   <data name="OutputExists" xml:space="preserve">
-    <value>错误: 输出文件 "{O}" 已存在</value>
+    <value>错误: 输出文件 "{O}" 已存在.</value>
   </data>
   <data name="OutputIsDir" xml:space="preserve">
     <value>错误: 输出文件 "{O}" 是一个文件夹.</value>
+  </data>
+  <data name="OutputIsFile" xml:space="preserve">
+    <value>错误: 输出文件夹 "{O}" 是一个文件.</value>
   </data>
   <data name="TryConvert" xml:space="preserve">
     <value>正在尝试转换 "{I}" 为 "{O}"</value>

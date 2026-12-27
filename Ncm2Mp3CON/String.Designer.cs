@@ -115,6 +115,15 @@ namespace Ncm2Mp3CON {
         }
         
         /// <summary>
+        ///   查找类似 Error: Output direction 的本地化字符串。
+        /// </summary>
+        internal static string OutputIsFile {
+            get {
+                return ResourceManager.GetString("OutputIsFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Converting &apos;{I}&apos; to &apos;{O}&apos;... 的本地化字符串。
         /// </summary>
         internal static string TryConvert {

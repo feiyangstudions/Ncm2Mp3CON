@@ -19,7 +19,7 @@ namespace Ncm2Mp3CON
             string outputFile = Path.GetFullPath(args[1]);
             if (File.Exists(inputFile))
             {
-                if (!File.Exists(outputFile))
+                if (!File.Exists(outputFile) && !Directory.Exists(outputFile))
                 {
                     try
                     {
@@ -41,7 +41,14 @@ namespace Ncm2Mp3CON
                 }
             } else if (Directory.Exists(inputFile))
             {
-                foreach (string file in Directory.GetFiles(inputFile, "*.ncm", SearchOption.TopDirectoryOnly))
+                if (File.Exists(outputFile))
+                {
+                    Console.WriteLine(String.OutputIsFile.Replace("{O}", outputFile));
+                    return;
+                }
+                var files = Directory.GetFiles(inputFile, "*.ncm", SearchOption.TopDirectoryOnly);
+                var index = 1;
+                foreach (string file in files)
                 {
                     var outputFileExt = NcmConverter.ReadTrackInfo(file).Format;
                     var outputFileName = Path.Combine(outputFile, $"{Path.GetFileNameWithoutExtension(file)}.{outputFileExt.ToString().ToLower()}");
@@ -54,9 +61,10 @@ namespace Ncm2Mp3CON
                         Console.WriteLine(String.OutputIsDir.Replace("{O}", outputFileName));
                         continue;
                     }
-                    Console.WriteLine(String.TryConvert.Replace("{I}", file).Replace("{O}", outputFileName));
+                    Console.WriteLine($"{index}/{files.Length} " + String.TryConvert.Replace("{I}", file).Replace("{O}", outputFileName));
                     NcmConverter.Convert(file, outputFileName);
                     Console.WriteLine(String.ConvertSucceed.Replace("{I}", file).Replace("{O}", outputFileName));
+                    index++;
                 }
             }
         }

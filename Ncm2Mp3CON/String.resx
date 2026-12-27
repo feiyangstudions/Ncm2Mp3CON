@@ -135,6 +135,9 @@
   <data name="OutputIsDir" xml:space="preserve">
     <value>Error: Output file '{O}' is a directory.</value>
   </data>
+  <data name="OutputIsFile" xml:space="preserve">
+    <value>Error: Output direction</value>
+  </data>
   <data name="TryConvert" xml:space="preserve">
     <value>Converting '{I}' to '{O}'...</value>
   </data>
